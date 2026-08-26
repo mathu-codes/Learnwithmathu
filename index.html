@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mathumitha — CSE Student · Content Creator · Canva Designer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#F6F2FA;
+    --bg-alt:#FFFFFF;
+    --ink:#1A1523;
+    --ink-soft:#635C72;
+    --violet:#6C4CF0;
+    --violet-deep:#4B32B3;
+    --coral:#FF6F59;
+    --mint:#12B892;
+    --line:#E4DEF0;
+    --card-shadow: 0 20px 45px -20px rgba(26,21,35,0.18);
+    --radius: 22px;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Plus Jakarta Sans', sans-serif;
+    background:var(--bg);
+    color:var(--ink);
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+  h1,h2,h3,h4{font-family:'Space Grotesk', sans-serif; letter-spacing:-0.02em;}
+  .mono{font-family:'JetBrains Mono', monospace;}
+  a{text-decoration:none; color:inherit;}
+  ul{list-style:none;}
+  img{max-width:100%; display:block;}
+  section{position:relative;}
+  .wrap{max-width:1160px; margin:0 auto; padding:0 32px;}
+  .eyebrow{
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.78rem;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--violet-deep);
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+  }
+  .eyebrow::before{content:''; width:22px; height:2px; background:var(--coral); display:inline-block;}
+
+  /* ---------- Buttons ---------- */
+  .btn{
+    display:inline-flex; align-items:center; gap:8px;
+    padding:14px 28px;
+    border-radius:100px;
+    font-weight:600;
+    font-size:0.95rem;
+    cursor:pointer;
+    border:2px solid transparent;
+    transition:transform .25s ease, box-shadow .25s ease, background .25s ease, color .25s ease;
+  }
+  .btn-primary{background:var(--ink); color:#fff;}
+  .btn-primary:hover{transform:translateY(-3px); box-shadow:0 14px 30px -10px rgba(26,21,35,0.45);}
+  .btn-outline{border-color:var(--ink); color:var(--ink);}
+  .btn-outline:hover{background:var(--ink); color:#fff; transform:translateY(-3px);}
+  .btn-gradient{
+    background:linear-gradient(100deg, var(--violet), var(--coral));
+    color:#fff;
+  }
+  .btn-gradient:hover{transform:translateY(-3px); box-shadow:0 16px 32px -12px rgba(108,76,240,0.55);}
+
+  /* ---------- Nav ---------- */
+  header{
+    position:fixed; top:0; left:0; right:0; z-index:100;
+    background:rgba(246,242,250,0.75);
+    backdrop-filter:blur(14px);
+    border-bottom:1px solid transparent;
+    transition:border-color .3s ease, background .3s ease;
+  }
+  header.scrolled{border-color:var(--line); background:rgba(246,242,250,0.92);}
+  nav{
+    max-width:1160px; margin:0 auto; padding:18px 32px;
+    display:flex; align-items:center; justify-content:space-between;
+  }
+  .logo{font-family:'Space Grotesk', sans-serif; font-weight:700; font-size:1.3rem;}
+  .logo span{color:var(--violet);}
+  .nav-links{display:flex; align-items:center; gap:34px;}
+  .nav-links a{font-weight:600; font-size:0.94rem; position:relative; padding:4px 0;}
+  .nav-links a::after{
+    content:''; position:absolute; left:0; bottom:-2px; width:0; height:2px;
+    background:var(--coral); transition:width .25s ease;
+  }
+  .nav-links a:hover::after{width:100%;}
+  .nav-cta{display:flex; align-items:center; gap:24px;}
+  .burger{display:none; flex-direction:column; gap:5px; cursor:pointer; background:none; border:none;}
+  .burger span{width:24px; height:2px; background:var(--ink);}
+
+  /* ---------- Hero ---------- */
+  .hero{
+    padding:170px 0 120px;
+    display:grid; grid-template-columns:1.05fr 0.95fr; gap:50px; align-items:center;
+    position:relative;
+  }
+  .hero::before{
+    content:''; position:absolute; top:-120px; right:-120px; width:480px; height:480px;
+    background:radial-gradient(circle, rgba(108,76,240,0.16), transparent 70%);
+    z-index:-1;
+  }
+  .hero h1{
+    font-size:clamp(2.6rem, 5vw, 3.9rem);
+    font-weight:700;
+    line-height:1.05;
+    margin:18px 0 20px;
+  }
+  .hero h1 .wave{display:inline-block; animation:wave 2.4s ease-in-out infinite;}
+  @keyframes wave{0%,60%,100%{transform:rotate(0)} 10%{transform:rotate(14deg)} 20%{transform:rotate(-8deg)} 30%{transform:rotate(14deg)} 40%{transform:rotate(-4deg)}}
+  .hero .role{
+    font-family:'JetBrains Mono', monospace;
+    font-size:1rem;
+    color:var(--ink-soft);
+    display:flex; flex-wrap:wrap; gap:10px; align-items:center;
+    margin-bottom:22px;
+  }
+  .role .dot{color:var(--coral);}
+  .hero p.lead{
+    font-size:1.08rem; color:var(--ink-soft); max-width:520px; margin-bottom:34px;
+  }
+  .hero .cta-row{display:flex; gap:16px; flex-wrap:wrap;}
+
+  /* Stacked layer-card visual — signature element */
+  .layer-stack{position:relative; height:460px;}
+  .layer-card{
+    position:absolute;
+    border-radius:20px;
+    box-shadow:var(--card-shadow);
+    padding:22px;
+    background:var(--bg-alt);
+    border:1px solid var(--line);
+    transition:transform .4s ease;
+  }
+  .layer-stack:hover .layer-card{transform:translateY(-6px) rotate(0deg) !important;}
+  .lc-design{
+    width:260px; top:10px; left:10px; transform:rotate(-9deg);
+    background:linear-gradient(145deg,#fff, #F3EEFC);
+    z-index:3;
+  }
+  .lc-design .tag{font-family:'JetBrains Mono',monospace; font-size:0.68rem; color:var(--violet-deep); text-transform:uppercase; letter-spacing:.08em;}
+  .lc-design .swatch-row{display:flex; gap:8px; margin:14px 0;}
+  .swatch{width:26px; height:26px; border-radius:8px;}
+  .lc-design .bar{height:9px; border-radius:5px; background:var(--line); margin-top:8px;}
+  .lc-design .bar.w60{width:60%;}
+  .lc-design .bar.w80{width:80%;}
+
+  .lc-timeline{
+    width:280px; top:190px; left:120px; transform:rotate(6deg);
+    z-index:2;
+  }
+  .lc-timeline .tag{font-family:'JetBrains Mono',monospace; font-size:0.68rem; color:var(--coral); text-transform:uppercase; letter-spacing:.08em;}
+  .track{display:flex; gap:4px; margin-top:16px; align-items:flex-end; height:46px;}
+  .track span{flex:1; background:var(--violet); border-radius:3px; opacity:.85;}
+
+  .lc-social{
+    width:190px; top:300px; left:0; transform:rotate(-4deg);
+    z-index:1;
+    display:flex; gap:10px; align-items:center;
+  }
+  .lc-social .tag{font-family:'JetBrains Mono',monospace; font-size:0.66rem; color:var(--ink-soft);}
+  .icon-pill{width:34px; height:34px; border-radius:10px; display:flex; align-items:center; justify-content:center; background:var(--bg); font-size:16px;}
+
+  .floating-shape{position:absolute; border-radius:50%; z-index:0; filter:blur(1px);}
+  .fs1{width:16px; height:16px; background:var(--coral); top:60px; right:40px; animation:float 5s ease-in-out infinite;}
+  .fs2{width:24px; height:24px; border:3px solid var(--violet); background:none; bottom:20px; right:80px; animation:float 6s ease-in-out infinite reverse;}
+  .fs3{width:10px; height:10px; background:var(--mint); top:220px; right:0px; animation:float 4s ease-in-out infinite;}
+  @keyframes float{0%,100%{transform:translateY(0)} 50%{transform:translateY(-16px)}}
+
+  /* ---------- Reveal on scroll ---------- */
+  .reveal{opacity:0; transform:translateY(28px); transition:opacity .7s ease, transform .7s ease;}
+  .reveal.in{opacity:1; transform:translateY(0);}
+
+  /* ---------- Section heading ---------- */
+  .section-head{max-width:640px; margin-bottom:56px;}
+  .section-head h2{font-size:clamp(2rem,3.4vw,2.7rem); margin-top:14px;}
+  .section-head p{color:var(--ink-soft); margin-top:14px; font-size:1.02rem;}
+  section.pad{padding:110px 0;}
+
+  /* ---------- About ---------- */
+  .about-grid{display:grid; grid-template-columns:0.9fr 1.1fr; gap:60px; align-items:start;}
+  .about-copy p{color:var(--ink-soft); margin-bottom:16px; font-size:1.02rem;}
+  .love-list{margin-top:30px;}
+  .love-list h4{font-family:'JetBrains Mono', monospace; font-size:0.85rem; text-transform:uppercase; letter-spacing:.08em; color:var(--violet-deep); margin-bottom:18px;}
+  .love-grid{display:grid; grid-template-columns:1fr 1fr; gap:14px;}
+  .love-card{
+    background:var(--bg-alt); border:1px solid var(--line); border-radius:16px;
+    padding:16px 18px; font-weight:600; font-size:0.95rem;
+    display:flex; align-items:center; gap:10px;
+    transition:transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+  }
+  .love-card:hover{transform:translateY(-4px); box-shadow:var(--card-shadow); border-color:var(--violet);}
+  .love-card .emoji{font-size:1.3rem;}
+
+  /* portrait card */
+  .portrait-frame{
+    position:relative; border-radius:24px; overflow:hidden;
+    border:1px solid var(--line); box-shadow:var(--card-shadow);
+    aspect-ratio:4/5; background:linear-gradient(160deg,#EFE8FB,#FDECE6);
+    display:flex; align-items:center; justify-content:center;
+  }
+  .portrait-frame .placeholder-icon{font-size:4rem; opacity:.5;}
+  .portrait-frame .badge{
+    position:absolute; bottom:18px; left:18px; background:#fff; padding:10px 16px;
+    border-radius:100px; font-family:'JetBrains Mono',monospace; font-size:0.78rem;
+    box-shadow:var(--card-shadow); display:flex; align-items:center; gap:8px;
+  }
+  .badge .pulse{width:8px; height:8px; border-radius:50%; background:var(--mint); animation:pulse 1.6s infinite;}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(18,184,146,.5);}70%{box-shadow:0 0 0 8px rgba(18,184,146,0);}100%{box-shadow:0 0 0 0 rgba(18,184,146,0);}}
+
+  /* ---------- Skills ---------- */
+  .skills-cols{display:grid; grid-template-columns:repeat(3,1fr); gap:30px;}
+  .skill-col h3{font-size:1.15rem; margin-bottom:20px; display:flex; align-items:center; gap:10px;}
+  .skill-col .dot-lead{width:10px; height:10px; border-radius:50%; display:inline-block;}
+  .col-creative .dot-lead{background:var(--coral);}
+  .col-tech .dot-lead{background:var(--violet);}
+  .col-tools .dot-lead{background:var(--mint);}
+  .skill-item{
+    background:var(--bg-alt); border:1px solid var(--line); border-radius:14px;
+    padding:14px 16px; margin-bottom:12px; font-weight:600; font-size:0.94rem;
+    display:flex; align-items:center; gap:12px;
+    transition:transform .2s ease, box-shadow .2s ease, background .2s ease;
+  }
+  .skill-item:hover{transform:translateX(6px); box-shadow:var(--card-shadow);}
+  .col-creative .skill-item:hover{background:#FFF1EE;}
+  .col-tech .skill-item:hover{background:#F0ECFD;}
+  .col-tools .skill-item:hover{background:#E9FBF6;}
+  .skill-item .ic{font-size:1.1rem;}
+
+  /* ---------- Portfolio ---------- */
+  .work-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:28px;}
+  .work-card{
+    background:var(--bg-alt); border:1px solid var(--line); border-radius:var(--radius);
+    overflow:hidden; transition:transform .3s ease, box-shadow .3s ease;
+    position:relative;
+  }
+  .work-card:hover{transform:translateY(-8px); box-shadow:var(--card-shadow);}
+  .work-thumb{
+    height:170px; display:flex; align-items:center; justify-content:center;
+    font-size:2.6rem; position:relative;
+  }
+  .work-thumb .cat-tag{
+    position:absolute; top:14px; left:14px; background:rgba(255,255,255,0.85);
+    font-family:'JetBrains Mono',monospace; font-size:0.68rem; padding:6px 12px;
+    border-radius:100px; text-transform:uppercase; letter-spacing:.05em;
+  }
+  .work-body{padding:22px;}
+  .work-body h4{font-size:1.08rem; margin-bottom:8px;}
+  .work-body p{color:var(--ink-soft); font-size:0.92rem; margin-bottom:16px;}
+  .view-link{
+    font-family:'JetBrains Mono',monospace; font-size:0.82rem; font-weight:600;
+    display:inline-flex; align-items:center; gap:6px; color:var(--violet-deep);
+  }
+  .view-link .arrow{transition:transform .25s ease;}
+  .work-card:hover .arrow{transform:translateX(5px);}
+  .tw1{background:linear-gradient(140deg,#FFE8D6,#FFD3C4);}
+  .tw2{background:linear-gradient(140deg,#E6E0FB,#D7CBF7);}
+  .tw3{background:linear-gradient(140deg,#FBE1EA,#F6C9DA);}
+  .tw4{background:linear-gradient(140deg,#DFF3EC,#C7EEDF);}
+  .tw5{background:linear-gradient(140deg,#FFF0CE,#FFE2A8);}
+  .tw6{background:linear-gradient(140deg,#E1EEFB,#C9DFF6);}
+
+  /* ---------- Video editing ---------- */
+  .video-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:28px;}
+  .video-card{
+    background:var(--ink); color:#fff; border-radius:var(--radius); overflow:hidden;
+    transition:transform .3s ease;
+  }
+  .video-card:hover{transform:translateY(-8px);}
+  .video-thumb{
+    height:180px; position:relative; display:flex; align-items:center; justify-content:center;
+  }
+  .vt1{background:linear-gradient(150deg,#3A2A73,#6C4CF0);}
+  .vt2{background:linear-gradient(150deg,#7A2C42,#FF6F59);}
+  .vt3{background:linear-gradient(150deg,#0E4F45,#12B892);}
+  .play-btn{
+    width:56px; height:56px; border-radius:50%; background:rgba(255,255,255,0.18);
+    border:1.5px solid rgba(255,255,255,0.6); display:flex; align-items:center; justify-content:center;
+    backdrop-filter:blur(4px); transition:transform .25s ease, background .25s ease;
+  }
+  .video-card:hover .play-btn{transform:scale(1.12); background:rgba(255,255,255,0.3);}
+  .video-body{padding:20px 22px 24px;}
+  .video-body h4{font-size:1.02rem; margin-bottom:6px;}
+  .video-body p{color:#C9C4D6; font-size:0.88rem;}
+
+  /* ---------- Journey ---------- */
+  .journey{position:relative; padding-left:6px;}
+  .journey-line{
+    position:absolute; left:29px; top:12px; bottom:12px; width:2px;
+    background:linear-gradient(var(--violet), var(--coral));
+  }
+  .journey-item{display:flex; gap:26px; margin-bottom:44px; position:relative;}
+  .journey-item:last-child{margin-bottom:0;}
+  .journey-num{
+    width:60px; height:60px; border-radius:50%; background:var(--bg-alt); border:1px solid var(--line);
+    display:flex; align-items:center; justify-content:center; font-size:1.5rem; flex-shrink:0;
+    box-shadow:var(--card-shadow); z-index:1;
+  }
+  .journey-content h4{font-size:1.1rem; margin-bottom:6px;}
+  .journey-content p{color:var(--ink-soft); font-size:0.96rem; max-width:520px;}
+  .journey-step{font-family:'JetBrains Mono',monospace; font-size:0.72rem; color:var(--coral); text-transform:uppercase; letter-spacing:.08em; margin-bottom:4px; display:block;}
+
+  /* ---------- Contact ---------- */
+  .contact-section{background:var(--ink); color:#fff; border-radius:36px; margin:0 32px; padding:80px 60px; position:relative; overflow:hidden;}
+  .contact-section::before{
+    content:''; position:absolute; width:420px; height:420px; border-radius:50%;
+    background:radial-gradient(circle, rgba(108,76,240,0.35), transparent 70%);
+    top:-160px; left:-120px;
+  }
+  .contact-section::after{
+    content:''; position:absolute; width:340px; height:340px; border-radius:50%;
+    background:radial-gradient(circle, rgba(255,111,89,0.28), transparent 70%);
+    bottom:-140px; right:-100px;
+  }
+  .contact-grid{display:grid; grid-template-columns:0.95fr 1.05fr; gap:60px; position:relative; z-index:1;}
+  .contact-section h2{font-size:clamp(1.9rem,3.6vw,2.6rem); margin-bottom:16px;}
+  .contact-section p.lead{color:#C9C4D6; margin-bottom:34px; max-width:440px;}
+  .contact-links{display:flex; flex-direction:column; gap:14px;}
+  .contact-links a{
+    display:flex; align-items:center; gap:14px; font-weight:600;
+    padding:14px 18px; border:1px solid rgba(255,255,255,0.16); border-radius:14px;
+    transition:background .25s ease, transform .25s ease;
+  }
+  .contact-links a:hover{background:rgba(255,255,255,0.08); transform:translateX(6px);}
+  .contact-links .ic{width:34px; height:34px; border-radius:10px; background:rgba(255,255,255,0.1); display:flex; align-items:center; justify-content:center; font-size:15px;}
+
+  .form-card{background:#fff; border-radius:22px; padding:30px; color:var(--ink);}
+  .form-row{display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-bottom:14px;}
+  .form-card label{font-size:0.78rem; font-weight:700; text-transform:uppercase; letter-spacing:.05em; color:var(--ink-soft); display:block; margin-bottom:6px;}
+  .form-card input, .form-card textarea{
+    width:100%; padding:13px 14px; border-radius:10px; border:1px solid var(--line);
+    font-family:'Plus Jakarta Sans', sans-serif; font-size:0.94rem; background:#FAF9FC;
+    transition:border-color .2s ease, background .2s ease;
+  }
+  .form-card input:focus, .form-card textarea:focus{outline:none; border-color:var(--violet); background:#fff;}
+  .full-row{margin-bottom:14px;}
+  .form-card textarea{resize:vertical; min-height:100px;}
+  .form-card .btn{width:100%; justify-content:center; margin-top:6px;}
+
+  /* ---------- Footer ---------- */
+  footer{padding:60px 32px 40px; text-align:center;}
+  footer .made{font-family:'Space Grotesk', sans-serif; font-weight:600; font-size:1.05rem; margin-bottom:8px;}
+  footer .rights{color:var(--ink-soft); font-size:0.86rem; margin-bottom:22px;}
+  .foot-socials{display:flex; justify-content:center; gap:14px;}
+  .foot-socials a{
+    width:42px; height:42px; border-radius:50%; border:1px solid var(--line);
+    display:flex; align-items:center; justify-content:center; font-size:17px;
+    transition:transform .25s ease, background .25s ease, color .25s ease;
+  }
+  .foot-socials a:hover{background:var(--ink); color:#fff; transform:translateY(-4px);}
+
+  /* ---------- Responsive ---------- */
+  @media (max-width:980px){
+    .hero{grid-template-columns:1fr; padding-top:150px;}
+    .layer-stack{height:340px; max-width:420px; margin:0 auto;}
+    .about-grid{grid-template-columns:1fr;}
+    .portrait-frame{max-width:340px; margin:0 auto;}
+    .skills-cols{grid-template-columns:1fr; gap:36px;}
+    .work-grid{grid-template-columns:1fr 1fr;}
+    .video-grid{grid-template-columns:1fr;}
+    .contact-grid{grid-template-columns:1fr;}
+    .contact-section{padding:56px 30px;}
+  }
+  @media (max-width:720px){
+    .nav-links{display:none;}
+    .burger{display:flex;}
+    .work-grid{grid-template-columns:1fr;}
+    .form-row{grid-template-columns:1fr;}
+    .contact-section{margin:0 16px; border-radius:26px;}
+    section.pad{padding:80px 0;}
+  }
+  .nav-links.mobile-open{
+    display:flex; position:absolute; top:100%; left:0; right:0; background:var(--bg);
+    flex-direction:column; padding:20px 32px; border-bottom:1px solid var(--line); gap:18px;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation:none !important; transition:none !important;}
+  }
+</style>
+</head>
+<body>
+
+<header id="siteHeader">
+  <nav>
+    <a href="#home" class="logo">Mathu<span>mitha</span></a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#works">My Works</a></li>
+      <li><a href="#video">Video Editing</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="nav-cta">
+      <a href="#contact" class="btn btn-primary" style="padding:11px 22px; font-size:0.88rem;">Let's Work Together</a>
+      <button class="burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+    </div>
+  </nav>
+</header>
+
+<!-- HERO -->
+<section id="home" class="hero wrap">
+  <div>
+    <span class="eyebrow">Portfolio · 2026</span>
+    <h1>Hi, I'm Mathumitha <span class="wave">👋</span></h1>
+    <div class="role"><span class="mono">CSE Student</span><span class="dot">·</span><span class="mono">Content Creator</span><span class="dot">·</span><span class="mono">Canva Designer</span></div>
+    <p class="lead">I'm a Computer Science Engineering student passionate about creativity, technology, content creation, graphic design, and digital experiences. I enjoy transforming ideas into visually attractive designs and engaging content.</p>
+    <div class="cta-row">
+      <a href="#works" class="btn btn-gradient">View My Work</a>
+      <a href="#contact" class="btn btn-outline">Contact Me</a>
+    </div>
+  </div>
+  <div class="layer-stack">
+    <div class="floating-shape fs1"></div>
+    <div class="floating-shape fs2"></div>
+    <div class="floating-shape fs3"></div>
+    <div class="layer-card lc-design">
+      <span class="tag">// canva_project.design</span>
+      <div class="swatch-row">
+        <div class="swatch" style="background:var(--coral)"></div>
+        <div class="swatch" style="background:var(--violet)"></div>
+        <div class="swatch" style="background:var(--mint)"></div>
+        <div class="swatch" style="background:#FFD98E"></div>
+      </div>
+      <div class="bar w80"></div>
+      <div class="bar w60" style="margin-top:6px;"></div>
+    </div>
+    <div class="layer-card lc-timeline">
+      <span class="tag">▸ reel_edit.mp4 — timeline</span>
+      <div class="track">
+        <span style="height:60%"></span><span style="height:100%"></span><span style="height:40%"></span>
+        <span style="height:80%"></span><span style="height:55%"></span><span style="height:90%"></span>
+        <span style="height:35%"></span><span style="height:70%"></span>
+      </div>
+    </div>
+    <div class="layer-card lc-social">
+      <div>
+        <span class="tag">Sharing to</span>
+        <div style="display:flex; gap:8px; margin-top:8px;">
+          <div class="icon-pill">📸</div>
+          <div class="icon-pill">▶️</div>
+          <div class="icon-pill">💼</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="pad wrap reveal">
+  <div class="about-grid">
+    <div class="portrait-frame">
+      <span class="placeholder-icon">🧑‍💻</span>
+      <div class="badge"><span class="pulse"></span> Open to collabs</div>
+    </div>
+    <div class="about-copy">
+      <span class="eyebrow">About Me</span>
+      <h2 style="margin:14px 0 20px; font-size:clamp(1.9rem,3vw,2.4rem);">Where code meets creativity</h2>
+      <p>Hello! I'm <strong>Mathumitha</strong>, a Computer Science Engineering student with a passion for creativity and digital content. Along with my technical learning, I enjoy designing attractive visuals using Canva, editing videos, creating engaging content, and exploring new AI tools.</p>
+      <p>I believe that technology and creativity can work together to create amazing digital experiences. I'm continuously learning, experimenting with new ideas, and building projects that help me improve my skills.</p>
+      <div class="love-list">
+        <h4>What I Love to Do</h4>
+        <div class="love-grid">
+          <div class="love-card"><span class="emoji">🎨</span> Design Creative Visuals</div>
+          <div class="love-card"><span class="emoji">🎬</span> Edit Engaging Videos</div>
+          <div class="love-card"><span class="emoji">📱</span> Create Digital Content</div>
+          <div class="love-card"><span class="emoji">💻</span> Learn New Technologies</div>
+          <div class="love-card"><span class="emoji">🤖</span> Explore AI Tools</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills" class="pad wrap reveal">
+  <div class="section-head">
+    <span class="eyebrow">Skills</span>
+    <h2>What's in the toolkit</h2>
+    <p>A mix of creative craft, core CS fundamentals, and the modern tools that speed everything up.</p>
+  </div>
+  <div class="skills-cols">
+    <div class="skill-col col-creative">
+      <h3><span class="dot-lead"></span> Creative</h3>
+      <div class="skill-item"><span class="ic">🎨</span> Canva Design</div>
+      <div class="skill-item"><span class="ic">🎬</span> Video Editing</div>
+      <div class="skill-item"><span class="ic">✍️</span> Content Creation</div>
+      <div class="skill-item"><span class="ic">📱</span> Social Media Content</div>
+    </div>
+    <div class="skill-col col-tech">
+      <h3><span class="dot-lead"></span> Technical</h3>
+      <div class="skill-item"><span class="ic">🌐</span> HTML</div>
+      <div class="skill-item"><span class="ic">🎯</span> CSS</div>
+      <div class="skill-item"><span class="ic">🔤</span> C Programming</div>
+      <div class="skill-item"><span class="ic">➕</span> C++</div>
+      <div class="skill-item"><span class="ic">🐍</span> Python</div>
+    </div>
+    <div class="skill-col col-tools">
+      <h3><span class="dot-lead"></span> Modern Tools</h3>
+      <div class="skill-item"><span class="ic">🤖</span> AI Tools</div>
+      <div class="skill-item"><span class="ic">💬</span> ChatGPT</div>
+      <div class="skill-item"><span class="ic">🖌️</span> Canva</div>
+      <div class="skill-item"><span class="ic">⚡</span> Productivity Tools</div>
+    </div>
+  </div>
+</section>
+
+<!-- WORKS -->
+<section id="works" class="pad wrap reveal">
+  <div class="section-head">
+    <span class="eyebrow">My Works</span>
+    <h2>Creative Projects &amp; Design Samples</h2>
+    <p>A selection of Canva designs and creative concepts — sample work made to explore style, layout, and visual storytelling.</p>
+  </div>
+  <div class="work-grid">
+    <div class="work-card">
+      <div class="work-thumb tw1"><span class="cat-tag">Canva Design</span>☕</div>
+      <div class="work-body">
+        <h4>Café Instagram Poster</h4>
+        <p>A modern coffee shop promotional poster designed for social feeds.</p>
+        <a class="view-link" href="#">View Project <span class="arrow">→</span></a>
+      </div>
+    </div>
+    <div class="work-card">
+      <div class="work-thumb tw2"><span class="cat-tag">Social Media</span>👗</div>
+      <div class="work-body">
+        <h4>Clothing Shop Instagram Post</h4>
+        <p>A stylish fashion and clothing promotional post concept.</p>
+        <a class="view-link" href="#">View Project <span class="arrow">→</span></a>
+      </div>
+    </div>
+    <div class="work-card">
+      <div class="work-thumb tw3"><span class="cat-tag">Creative Project</span>🎬</div>
+      <div class="work-body">
+        <h4>YouTube Thumbnail</h4>
+        <p>An attractive, clickable thumbnail built to stand out in a feed.</p>
+        <a class="view-link" href="#">View Project <span class="arrow">→</span></a>
+      </div>
+    </div>
+    <div class="work-card">
+      <div class="work-thumb tw4"><span class="cat-tag">Social Media</span>📱</div>
+      <div class="work-body">
+        <h4>Instagram Reel Cover</h4>
+        <p>A visually engaging cover designed to boost reel click-through.</p>
+        <a class="view-link" href="#">View Project <span class="arrow">→</span></a>
+      </div>
+    </div>
+    <div class="work-card">
+      <div class="work-thumb tw5"><span class="cat-tag">Canva Design</span>🎂</div>
+      <div class="work-body">
+        <h4>Birthday Invitation</h4>
+        <p>A beautiful, creative digital invitation design.</p>
+        <a class="view-link" href="#">View Project <span class="arrow">→</span></a>
+      </div>
+    </div>
+    <div class="work-card">
+      <div class="work-thumb tw6"><span class="cat-tag">Creative Project</span>🏪</div>
+      <div class="work-body">
+        <h4>Small Business Promo Poster</h4>
+        <p>A professional promotional poster built for a small business.</p>
+        <a class="view-link" href="#">View Project <span class="arrow">→</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VIDEO EDITING -->
+<section id="video" class="pad wrap reveal">
+  <div class="section-head">
+    <span class="eyebrow">Video Editing</span>
+    <h2>Video Editing Samples 🎬</h2>
+    <p>A collection of my video editing experiments, creative edits, reels, and content projects.</p>
+  </div>
+  <div class="video-grid">
+    <div class="video-card">
+      <div class="video-thumb vt1"><div class="play-btn">▶</div></div>
+      <div class="video-body">
+        <h4>🎥 Creative Reel Edit</h4>
+        <p>A short and engaging social media video edit.</p>
+      </div>
+    </div>
+    <div class="video-card">
+      <div class="video-thumb vt2"><div class="play-btn">▶</div></div>
+      <div class="video-body">
+        <h4>✨ Cinematic Edit</h4>
+        <p>A visually creative video with smooth transitions and effects.</p>
+      </div>
+    </div>
+    <div class="video-card">
+      <div class="video-thumb vt3"><div class="play-btn">▶</div></div>
+      <div class="video-body">
+        <h4>📱 Social Media Content Edit</h4>
+        <p>A short-form video designed for Reels and Shorts.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LEARNING JOURNEY -->
+<section id="journey" class="pad wrap reveal">
+  <div class="section-head">
+    <span class="eyebrow">Journey</span>
+    <h2>My Learning Journey 🚀</h2>
+    <p>Every stage feeds the next — from CS fundamentals to creative tools to AI.</p>
+  </div>
+  <div class="journey">
+    <div class="journey-line"></div>
+    <div class="journey-item">
+      <div class="journey-num">🎓</div>
+      <div class="journey-content"><span class="journey-step">Stage 01</span><h4>CSE Student</h4><p>Learning programming, computer science concepts, and web technologies.</p></div>
+    </div>
+    <div class="journey-item">
+      <div class="journey-num">🎨</div>
+      <div class="journey-content"><span class="journey-step">Stage 02</span><h4>Creative Designer</h4><p>Exploring Canva, graphic design, and visual storytelling.</p></div>
+    </div>
+    <div class="journey-item">
+      <div class="journey-num">🎬</div>
+      <div class="journey-content"><span class="journey-step">Stage 03</span><h4>Content Creator</h4><p>Creating engaging content and experimenting with videos.</p></div>
+    </div>
+    <div class="journey-item">
+      <div class="journey-num">🤖</div>
+      <div class="journey-content"><span class="journey-step">Stage 04</span><h4>AI Explorer</h4><p>Learning how AI tools can improve creativity and productivity.</p></div>
+    </div>
+    <div class="journey-item">
+      <div class="journey-num">💻</div>
+      <div class="journey-content"><span class="journey-step">Stage 05 · Ahead</span><h4>Future Goal</h4><p>To combine technology and creativity to build meaningful digital experiences.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="pad">
+  <div class="contact-section">
+    <div class="contact-grid">
+      <div>
+        <span class="eyebrow" style="color:#FFB199;">Contact</span>
+        <h2>Let's Create Something Amazing Together! ✨</h2>
+        <p class="lead">Interested in collaborating, creating content, designing something creative, or simply connecting? Feel free to reach out!</p>
+        <div class="contact-links">
+          <a href="mailto:mathumitha@example.com"><span class="ic">✉️</span> mathumitha@example.com</a>
+          <a href="https://instagram.com" target="_blank" rel="noopener"><span class="ic">📸</span> @mathumitha.designs</a>
+          <a href="https://linkedin.com" target="_blank" rel="noopener"><span class="ic">💼</span> linkedin.com/in/mathumitha</a>
+          <a href="https://youtube.com" target="_blank" rel="noopener"><span class="ic">▶️</span> youtube.com/@mathumitha</a>
+        </div>
+      </div>
+      <div class="form-card">
+        <form onsubmit="event.preventDefault(); this.reset(); document.getElementById('formNote').style.display='block';">
+          <div class="form-row">
+            <div><label for="name">Name</label><input id="name" type="text" placeholder="Your name" required></div>
+            <div><label for="email">Email</label><input id="email" type="email" placeholder="you@example.com" required></div>
+          </div>
+          <div class="full-row"><label for="subject">Subject</label><input id="subject" type="text" placeholder="What's this about?"></div>
+          <div class="full-row"><label for="message">Message</label><textarea id="message" placeholder="Tell me a bit more..." required></textarea></div>
+          <button type="submit" class="btn btn-gradient">Send Message</button>
+          <p id="formNote" style="display:none; margin-top:12px; font-size:0.85rem; color:var(--ink-soft);">This is a demo form — connect it to a backend or a service like Formspree to receive real messages.</p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="made">Designed and Created by Mathumitha ❤️</div>
+  <div class="rights">© 2026 Mathumitha. All Rights Reserved.</div>
+  <div class="foot-socials">
+    <a href="mailto:mathumitha@example.com" aria-label="Email">✉️</a>
+    <a href="https://instagram.com" target="_blank" rel="noopener" aria-label="Instagram">📸</a>
+    <a href="https://linkedin.com" target="_blank" rel="noopener" aria-label="LinkedIn">💼</a>
+    <a href="https://youtube.com" target="_blank" rel="noopener" aria-label="YouTube">▶️</a>
+  </div>
+</footer>
+
+<script>
+  // header scroll state
+  const header = document.getElementById('siteHeader');
+  window.addEventListener('scroll', () => {
+    header.classList.toggle('scrolled', window.scrollY > 20);
+  });
+
+  // mobile menu
+  const burger = document.getElementById('burger');
+  const navLinks = document.getElementById('navLinks');
+  burger.addEventListener('click', () => navLinks.classList.toggle('mobile-open'));
+  navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('mobile-open')));
+
+  // scroll reveal
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('in');
+        io.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  revealEls.forEach(el => io.observe(el));
+</script>
+
+</body>
+</html>
